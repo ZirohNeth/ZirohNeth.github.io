@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>ZeroNet+ · 2018 archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Keep the original ZeroNet wrapper URL behavior for legacy hosting.
+    document.write('<base href="' + document.location.href.replace("/media", "").replace("zeronetplus.html", "").replace(/[&?]wrapper=False/, "").replace(/[&?]wrapper_nonce=[A-Za-z0-9]+/, "") + '" target="_top">');
+  </script>
+</head>
+<body class="legacy-page">
+  <header class="legacy-header">
+    <a class="legacy-logo" href="index.html" aria-label="ZeroNet Plus legacy home">
+      <img src="logo.png" width="112" alt="ZeroNet Plus">
+    </a>
+    <p class="eyebrow">A little piece of the decentralized-web past</p>
+    <h1>ZeroNet Plus</h1>
+    <p class="legacy-subtitle">This app gives new features to ZeroNet.</p>
+    <nav class="legacy-nav" aria-label="Main navigation">
+      <a href="index.html">Discover ZirohNeth <span aria-hidden="true">↗</span></a>
+      <a href="http://127.0.0.1:43110/Talk.ZeroNetwork.bit/?Topic:1534205182_15hL2gR4oCSgKBbndn3MxY8Hc5xoy1vqCe/ZeroNet+Plus+discussion+topic" target="_blank" rel="noopener">Discussion topic</a>
+      <a href="http://127.0.0.1:43110/18VWbLbpMGhudhH8GxMYJTPrnLM4QK4pHU" target="_blank" rel="noopener">Blog</a>
+    </nav>
+  </header>
+
+  <main class="legacy-content">
+    <article class="legacy-panel">
+      <h2>Introduction</h2>
+      <p>Do you want to easily enable/disable your plugins and install new ones?</p>
+      <p>Custom download folders, decentralized updates, better ZeroHello page, new domain extensions and live streaming are missing features?</p>
+      <p>ZeroNet+ and its plugin are developed to achieve those and other features.</p>
+      <p><strong>Note:</strong> ZeroNet+ is in an early development stage, and its plugin isn't developed yet.</p>
+
+      <h2>Starting</h2>
+      <p><a href="" target="_blank" rel="noopener">Download ZeroNet+</a>, open it and link your ZeroNet folder in the app.</p>
+      <p>ZeroNet+ app will do the rest of the huge work, communicating with zites in this form: <strong>zite &gt; plugin &gt; ZeroNet+</strong> | <strong>ZeroNet+ &gt; plugin &gt; zite</strong>.</p>
+      <p>ZeroNet+ 1.0.0.0 isn't released yet.</p>
+
+      <h2>Features (as from the last build)</h2>
+      <ul>
+        <li>Splashscreen</li>
+        <li>Start screen for first installation, asking where ZeroNet is installed, then linking the folder in the app</li>
+        <li>Home screen, showing ZeroNet+ version, and a terminal with available commands: -help, -settings, -change, -clear, -version, -reload</li>
+        <li>Settings screen, where the location of installed ZeroNet can be changed</li>
+      </ul>
+
+      <h2>Upcoming features (in the next build)</h2>
+      <ul>
+        <li>New ZeroHello page</li>
+        <li>Splashscreen, terminal and settings in HTML</li>
+        <li>Built-in essential zites: Docs, Zirch, TW, Zmedium, Kiwi, Kopy, zvoat, peeper, zmail, ztalk</li>
+        <li>Settings to install built-in zites</li>
+        <li>Tab menu in settings</li>
+        <li>Hacker theme for the terminal</li>
+        <li>System tray icon</li>
+        <li>Plugins page</li>
+        <li>Detect if /data folder doesn't exist, then run ZeroNet</li>
+        <li>Run/detect ZeroNet on Windows, macOS and Linux</li>
+        <li>Autostart ZeroNet with this app</li>
+        <li>Show ZeroNet's version</li>
+      </ul>
+
+      <h2>Major features (in the upcoming builds)</h2>
+      <ul>
+        <li>Look for updates on GitHub/P2P</li>
+        <li>Built-in CDN</li>
+        <li>Communication: Plugin/App</li>
+        <li>File download</li>
+        <li>New ZeroHello page</li>
+        <li>Plugin Store</li>
+        <li>Addresscoin (.www domains)</li>
+        <li>Download videos from YouTube and other video sites</li>
+        <li>LiveStream (audio/video and other data)</li>
+        <li>And more...</li>
+      </ul>
+
+      <h2>Donate</h2>
+      <p><img class="inline-icon" src="img/bitcoin.svg" alt=""> Bitcoin: <a href="bitcoin:1BVGUB9cyZjUJJbRtQZmgS4YpZE1v8Nn1R">1BeRbhnYfxBdWqEzkK2jjQP387Y4B6ucek</a>.</p>
+      <p><img class="inline-icon" src="img/ethereum.png" alt=""> Ethereum: <a href="ethereum:0xDDfC2e10702d8A781727A34D83B3bb3CA94a3E91">0xDDfC2e10702d8A781727A34D83B3bb3CA94a3E91</a>.</p>
+      <p>Donations will incentivize better development of ZeroNet+ and other zites that use it.</p>
+    </article>
+  </main>
+
+  <footer class="legacy-footer">
+    <p>Developed by <a href="https://daniell.zeroname.bit" target="_blank" rel="noopener">Daniell Mesquita</a>.</p>
+    <p><a href="index.html">The next chapter: ZirohNeth →</a></p>
+    <div id="out" class="legacy-runtime" aria-live="polite"></div>
+  </footer>
+
+  <script src="js/ZeroFrame.js"></script>
+  <script>
+    class Page extends ZeroFrame {
+      setSiteInfo(site_info) {
+        const out = document.getElementById("out");
+        out.textContent = "Page address: " + site_info.address +
+          " · Peers: " + site_info.peers +
+          " · Size: " + site_info.settings.size +
+          " · Modified: " + new Date(site_info.content.modified * 1000);
+      }
+      onOpenWebsocket() {
+        this.cmd("siteInfo", [], (site_info) => this.setSiteInfo(site_info));
+      }
+      onRequest(cmd, message) {
+        if (cmd === "setSiteInfo") this.setSiteInfo(message.params);
+        else this.log("Unknown incoming message:", cmd);
+      }
+    }
+    const page = new Page();
+  </script>
+</body>
+</html>
