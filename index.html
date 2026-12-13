@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <meta name="description" content="ZirohNeth evolves ZeroNet's decentralized-web vision with Ethereum-authenticated content, BLAKE3 and native Rust/Iroh peer-to-peer transport.">
+  <title>ZirohNeth · ZeroNet's next horizon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ziroh-page">
+  <div class="site-shell">
+    <header class="site-nav">
+      <a class="brand" href="index.html" aria-label="ZirohNeth home">
+        <img class="brand-logo" src="img/zeronet.svg" alt="">
+        <span>ZirohNeth</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#evolution">Evolution</a>
+        <a href="#content">Content protocol</a>
+        <a href="#rust">Rustification</a>
+        <a href="#projects">Repositories</a>
+        <a href="zeronetplus.html">ZeroNet+ · 2018</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero hero-modern">
+        <div class="hero-copy">
+          <span class="kicker">The decentralized web keeps evolving</span>
+          <h1>ZeroNet's vision.<br><span class="gradient-text">A new network.</span></h1>
+          <p class="hero-lede">ZirohNeth is an active evolution of the ZeroNet idea: preserving the useful foundations of a peer-hosted web while advancing its identity, content integrity, transport and systems architecture.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="https://github.com/ZirohNeth/ZirohNeth">Explore the core repository <span aria-hidden="true">↗</span></a>
+            <a class="button-link secondary" href="#content">See the protocol evolution <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="signal-row" aria-label="Project technologies">
+            <span class="signal">ETHEREUM IDENTITY</span>
+            <span class="signal">BLAKE3</span>
+            <span class="signal">RUST</span>
+            <span class="signal">IROH</span>
+            <span class="signal">PEER-TO-PEER</span>
+          </div>
+        </div>
+        <div class="hero-emblem">
+          <img src="img/zeronet.svg" alt="ZeroNet mark recolored in cyan with a gradient X">
+          <span>ZERO → ZIROH</span>
+        </div>
+      </section>
+
+      <section class="section" id="evolution">
+        <div class="section-heading">
+          <span class="kicker">Beyond preservation</span>
+          <h2>Not a Conservancy mirror. An evolving protocol.</h2>
+          <p>The project began from the ZeroNet/Conservancy lineage, but its current work goes materially further than maintaining that inherited client. ZirohNeth now develops new content generations, Ethereum-based site identity and signatures, BLAKE3 integrity, and a Rust-native Iroh transport boundary.</p>
+        </div>
+        <div class="principle-band">
+          <h2>Keep what works.<br>Replace what needs to evolve.</h2>
+          <p>Compatibility is deliberate, not the destination. Existing v1 and v2 sites retain their transport behavior while v3 introduces a separate native networking path. Each generation has an explicit contract instead of silently changing the meaning of old sites.</p>
+        </div>
+        <div class="evolution-grid">
+          <article class="evolution-card">
+            <span class="project-index">FOUNDATION</span>
+            <h3>ZeroNet compatibility</h3>
+            <p>Preserve the existing peer-hosted web model and its v1 sites while new protocol generations are introduced alongside it.</p>
+          </article>
+          <article class="evolution-card">
+            <span class="project-index">NEW IDENTITY</span>
+            <h3>Ethereum + EIP-712</h3>
+            <p>Move beyond Bitcoin-only site ownership with an explicit Ethereum EOA identity and typed, domain-separated manifest authorization.</p>
+          </article>
+          <article class="evolution-card">
+            <span class="project-index">NEW TRANSPORT</span>
+            <h3>Rust + Iroh</h3>
+            <p>Put the v3 networking path in a supervised native Rust service, with Iroh endpoints and BLAKE3-verified blob transfer.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="content">
+        <div class="section-heading">
+          <span class="kicker">The content protocol</span>
+          <h2>Three generations, three explicit contracts.</h2>
+          <p>The version number is meaningful. Identity, digest, signature and transport are defined per generation, and older sites are not silently upgraded or reinterpreted by a newer client.</p>
+        </div>
+        <div class="version-list">
+          <article class="version-card">
+            <div class="version-number">01</div>
+            <div>
+              <div class="version-meta">LEGACY COMPATIBILITY</div>
+              <h3>Content v1 · Bitcoin / SHA-512</h3>
+              <p>The original ZeroNet-compatible generation. Bitcoin identity and legacy signatures authenticate manifests; SHA-512-truncated-256 verifies file contents. It continues to use the existing ZeroNet peer protocol and discovery behavior.</p>
+              <span class="status-pill">Compatibility generation</span>
+            </div>
+          </article>
+          <article class="version-card">
+            <div class="version-number">02</div>
+            <div>
+              <div class="version-meta">IMPLEMENTED CORE · AUDIT REMEDIATION IN PROGRESS</div>
+              <h3>Content v2 · Ethereum / EIP-712 / BLAKE3</h3>
+              <p>V2 introduces Ethereum EOA site identity, EIP-712 signatures, RFC 8785 canonical JSON and BLAKE3-256 content digests. Signed sequence numbers and previous-manifest digests provide update-chain continuity when a client has a trusted predecessor. Bitcoin-to-Ethereum migration uses authorization from the old identity and acceptance by the new one.</p>
+              <p class="version-detail"><strong>Transport:</strong> v2 remains on the existing ZeroNet peer/file-transfer path. Ethereum identity does not automatically mean Iroh transport.</p>
+              <p class="version-detail"><strong>Known boundaries:</strong> the current root-manifest signing path uses one EOA signer. Ethereum sub-manifest signing, multisig and ERC-1271 are not implemented. First contact can verify a signature, but cannot independently prove global freshness.</p>
+              <a class="text-link" href="https://github.com/ZirohNeth/ZirohNeth/blob/main/docs/architecture/CONTENT-V2-IMPLEMENTATION-GUIDE.md">Read the v2 implementation guide ↗</a>
+            </div>
+          </article>
+          <article class="version-card featured-version">
+            <div class="version-number">03</div>
+            <div>
+              <div class="version-meta">RUNTIME SLICE IMPLEMENTED · EXPANSION IN PROGRESS</div>
+              <h3>Content v3 · Native Iroh transport</h3>
+              <p>V3 establishes the new transport boundary. Its signed root manifest declares Iroh providers; the Rust sidecar owns a persistent Iroh endpoint and blob store. Required and optional site files are fetched through Iroh only, with BLAKE3 digest and declared size checked before the bytes are promoted into the site directory.</p>
+              <p class="version-detail"><strong>No legacy file fallback:</strong> if an Iroh transfer fails, it is a download failure. The v3 file path does not silently fall back to the old Worker/Peer pipeline.</p>
+              <p class="version-detail"><strong>Bootstrap nuance:</strong> in the current runtime slice, ZeroNet still bootstraps and verifies the root <code>content.json</code>; its exact bytes are also fetched through the signed Iroh provider list. After that root is verified, non-manifest files use Iroh exclusively. This is the documented current boundary, not a claim that every bootstrap/discovery component has already moved.</p>
+              <p class="version-detail"><strong>Current limits:</strong> v3 included/user manifests and authenticated v2-to-v3 transitions are not enabled; root manifests with includes are rejected. Provider hints are currently explicit in the signed manifest, not supplied by a dynamic provider index.</p>
+              <a class="text-link" href="https://github.com/ZirohNeth/ZirohNeth/blob/main/docs/CONTENT-V3-IROH-TRANSPORT.md">Read the implemented v3 transport slice ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="architecture-note">
+          <strong>Where v3 is heading:</strong> the broader design proposes Pijul-backed logical site history, immutable external objects addressed by BLAKE3, Iroh distribution and signed publication checkpoints. Ethereum and Zond are considered optional coordination or anchoring backends, not prerequisites for reconstructing content. That larger architecture remains a roadmap, separate from the currently implemented Iroh blob-transport slice.
+          <a class="text-link" href="https://github.com/ZirohNeth/ZirohNeth/blob/main/docs/CONTENT-V3-ROADMAP.md">Explore the v3 architecture proposal ↗</a>
+        </div>
+      </section>
+
+      <section class="section" id="rust">
+        <div class="section-heading">
+          <span class="kicker">Rustification</span>
+          <h2>Oxidize the core, one boundary at a time.</h2>
+          <p>The Rust strategy is incremental. It does not propose a risky rewrite of the entire client in one leap, nor does it pretend Python has to disappear before the next release.</p>
+        </div>
+        <div class="rust-layout">
+          <div class="rust-copy">
+            <h3>A native engine beside the existing application</h3>
+            <p>The first concrete pattern is a supervised Rust sidecar. The Python application starts and manages the Iroh bridge through a bounded, versioned JSON Lines interface. Rust owns the long-lived Iroh endpoint, persistent blob store and native transfer lifecycle; Python remains responsible for the existing application and compatibility path.</p>
+            <p>This isolates the new async networking runtime instead of trying to replace gevent globally. It also gives the project a practical place to establish process lifecycle, error handling, data ownership and protocol contracts before migrating additional subsystems.</p>
+            <a class="text-link" href="https://github.com/ZirohNeth/zeronet-rs/tree/main/iroh-bridge">Inspect the Rust Iroh bridge ↗</a>
+          </div>
+          <div class="rust-stages">
+            <div class="rust-stage done"><span>01</span><div><strong>Native Iroh bridge</strong><small>Rust sidecar, persistent endpoint and blob store, JSONL IPC.</small></div><em>In code</em></div>
+            <div class="rust-stage"><span>02</span><div><strong>Protocol-critical modules</strong><small>Evaluate cryptography, hashing, codecs and serialization with byte-for-byte compatibility tests.</small></div><em>Study / planning</em></div>
+            <div class="rust-stage"><span>03</span><div><strong>Networking services</strong><small>Move selected discovery, transfer and concurrency responsibilities behind explicit Rust interfaces.</small></div><em>Planned</em></div>
+            <div class="rust-stage"><span>04</span><div><strong>Runtime strategy</strong><small>Evaluate CPython + Rust services and RustPython compatibility separately; do not switch runtimes before real workload tests pass.</small></div><em>Research</em></div>
+          </div>
+        </div>
+        <p class="status-note"><strong>Engineering rule:</strong> a candidate in the Rust migration audit is not a completed port. Every replacement needs compatibility vectors, tests, failure handling and platform/build evidence. RustPython is an architectural study, not a drop-in runtime already shipped with ZirohNeth.</p>
+        <a class="text-link" href="https://github.com/ZirohNeth/ZirohNeth/blob/main/studies/RUST-MIGRATION-AUDIT.md">Read the Rust migration audit ↗</a>
+        <a class="text-link" href="https://github.com/ZirohNeth/ZirohNeth/blob/main/docs/RUSTPYTHON_RUNTIME_STUDY.md">Read the RustPython runtime study ↗</a>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-heading">
+          <span class="kicker">Explore the code</span>
+          <h2>Different repositories, one evolving network.</h2>
+          <p>These projects have distinct responsibilities. The links below lead to the code and implementation work, not just a collection of names.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-index">01 / CLIENT & PROTOCOL</span>
+            <h3>ZirohNeth</h3>
+            <p>The main client and protocol repository: v1 compatibility, Ethereum-authenticated content v2, the v3 Iroh transport integration, migration logic, documentation and the wider architecture.</p>
+            <a href="https://github.com/ZirohNeth/ZirohNeth">Open core repository ↗</a>
+          </article>
+          <article class="project-card">
+            <span class="project-index">02 / RUST SYSTEMS</span>
+            <h3>zeronet-rs</h3>
+            <p>The Rust implementation workspace, including the native <code>zirohneth-iroh-bridge</code> crate used by the current v3 transport integration.</p>
+            <a href="https://github.com/ZirohNeth/zeronet-rs">Open Rust repository ↗</a>
+          </article>
+          <article class="project-card">
+            <span class="project-index">03 / CONTENT INFRASTRUCTURE</span>
+            <h3>Rust-IPFS</h3>
+            <p>The Floflis Rust-IPFS fork develops a Rust IPFS implementation and CLI, including BLAKE3/CID work and an explicit whole-file Iroh-compatible hash command. It is related infrastructure, not a claim that v3 currently uses IPFS as its transport.</p>
+            <a href="https://github.com/Floflis/rust-ipfs">Open Rust-IPFS ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© ZirohNeth · Open ideas, open protocols.</span>
+      <span><a href="https://github.com/ZirohNeth">GitHub organization</a> · <a href="zeronetplus.html">Visit the 2018 archive</a></span>
+      <small>ZeroNet logo: original design by ZeroNet; SVG redraw and refinement by <a href="https://acelewis.com/post/zeronet-logo-improvements-and-svg" target="_blank" rel="noopener">AceLewis</a>. Adapted by ZirohNeth with a cyan palette and an X in place of the plus. <a href="img/zeronet.svg.txt">Attribution details</a>.</small>
+    </footer>
+  </div>
+</body>
+</html>
