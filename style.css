@@ -156,3 +156,59 @@ a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-ra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Shared ZeroNet / ZirohNeth emblem and deeper technical sections. */
+.brand-logo { display: block; width: 2.8rem; height: 2.8rem; object-fit: contain; }
+.brand-mark { display: none; }
+.hero-modern { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(220px, .8fr); gap: 2rem; align-items: center; }
+.hero-modern .hero-copy { max-width: 790px; }
+.hero-emblem { display: grid; justify-items: center; gap: .9rem; position: relative; z-index: 1; }
+.hero-emblem img { display: block; width: min(100%, 330px); height: auto; filter: drop-shadow(0 18px 55px rgba(41, 194, 244, .16)); }
+.hero-emblem span { color: #8fa9c5; font: .68rem var(--mono); letter-spacing: .2em; }
+.evolution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.evolution-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(18, 29, 49, .62); }
+.evolution-card h3 { margin: .65rem 0 .35rem; font-size: 1.08rem; }
+.evolution-card p { margin: 0; color: var(--muted); font-size: .91rem; }
+.version-list { display: grid; gap: 1rem; }
+.version-card { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 1.1rem; padding: clamp(1.2rem, 3vw, 1.8rem); border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(135deg, rgba(20, 31, 52, .92), rgba(13, 22, 39, .88)); }
+.version-card h3 { margin: .25rem 0 .65rem; font-size: clamp(1.25rem, 2.5vw, 1.65rem); letter-spacing: -.04em; }
+.version-card p { color: #b9c7dc; margin: .55rem 0; }
+.version-number { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; border: 1px solid rgba(97,231,226,.28); border-radius: 12px; color: var(--cyan); background: rgba(97,231,226,.07); font: 1.35rem var(--mono); }
+.version-meta { color: var(--cyan); font: .68rem var(--mono); letter-spacing: .13em; }
+.featured-version { border-color: rgba(97,231,226,.38); background: linear-gradient(115deg, rgba(20, 54, 69, .58), rgba(19, 25, 48, .94) 68%); }
+.version-detail { font-size: .92rem; }
+.version-detail strong { color: #e6f2ff; }
+.version-card code { padding: .08rem .3rem; border-radius: 4px; color: #d4c5ff; background: rgba(182,154,255,.1); font: .86em var(--mono); }
+.status-pill { display: inline-block; margin-top: .3rem; padding: .25rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: #aebbd0; font: .68rem var(--mono); }
+.text-link { display: inline-block; margin: .55rem 1rem .1rem 0; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.architecture-note { margin-top: 1rem; padding: 1.25rem 1.4rem; border-left: 2px solid var(--violet); color: #b8c6dc; background: rgba(182,154,255,.065); }
+.architecture-note strong { color: #e6dcff; }
+.architecture-note .text-link { display: block; }
+.rust-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .95fr); gap: 2rem; align-items: start; }
+.rust-copy h3 { margin: 0 0 .7rem; font-size: 1.35rem; letter-spacing: -.035em; }
+.rust-copy p { color: #b8c6dc; }
+.rust-stages { display: grid; gap: .65rem; }
+.rust-stage { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .85rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(20, 29, 49, .72); }
+.rust-stage > span { color: var(--violet); font: .85rem var(--mono); }
+.rust-stage strong, .rust-stage small { display: block; }
+.rust-stage strong { font-size: .88rem; }
+.rust-stage small { margin-top: .16rem; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.rust-stage em { color: #9daec5; font: normal .66rem var(--mono); text-align: right; }
+.rust-stage.done { border-color: rgba(97,231,226,.32); }
+.rust-stage.done > span, .rust-stage.done em { color: var(--cyan); }
+.site-footer small { flex-basis: 100%; max-width: 850px; color: #788ba5; font-size: .76rem; line-height: 1.55; }
+.site-footer small a { color: #9dbde9; }
+@media (max-width: 760px) {
+  .hero-modern { grid-template-columns: 1fr; }
+  .hero-emblem { justify-items: start; margin-top: .4rem; }
+  .hero-emblem img { width: min(58vw, 230px); }
+  .evolution-grid { grid-template-columns: 1fr; }
+  .version-card { grid-template-columns: 2.8rem minmax(0, 1fr); gap: .75rem; }
+  .version-number { width: 2.55rem; height: 2.55rem; font-size: 1rem; }
+  .rust-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .rust-stage { grid-template-columns: 1.7rem minmax(0, 1fr); }
+  .rust-stage em { grid-column: 2; text-align: left; }
+}
