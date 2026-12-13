@@ -1,0 +1,28 @@
+ZeroNet logo attribution
+=======================
+
+Original logo
+-------------
+The geometric ZeroNet mark originates with the ZeroNet project (circa 2016).
+Wikimedia Commons identifies the author as ZeroNet and describes the simple
+geometric logo as public domain:
+https://commons.wikimedia.org/wiki/File:ZeroNet_vector_logo.svg
+
+SVG redraw and refinement
+-------------------------
+AceLewis recreated the ZeroNet mark as an SVG and documented the improvements
+to its geometry and gradient in this 23 January 2017 article:
+https://acelewis.com/post/zeronet-logo-improvements-and-svg
+
+The Inkscape source used as the basis for this repository's SVG is:
+https://github.com/AceLewis/AceLewis-Miscellaneous-Code/blob/master/SVGs/ZeroNet/zeronet-logo.inkscape.svg
+
+Changes in this repository
+--------------------------
+The mark's original geometry is retained, recolored in a cyan/blue gradient
+based on the supplied visual reference, and accompanied by an X replacing
+the former plus sign. These adaptations were made for ZirohNeth.
+
+This notice records attribution and the adaptation history. It does not
+assert a separate license for AceLewis's SVG source; the cited GitHub
+repository does not declare a repository-level license.
