@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1325 1125" role="img" aria-labelledby="title desc">
+  <title id="title">ZeroNet X</title>
+  <desc id="desc">The ZeroNet geometric mark in cyan and blue gradients, accompanied by a gradient X.</desc>
+  <defs>
+    <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b5eaff"/>
+      <stop offset=".52" stop-color="#a9e8ff"/>
+      <stop offset="1" stop-color="#55d5f8"/>
+    </linearGradient>
+    <linearGradient id="lowerFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9eaff"/>
+      <stop offset=".48" stop-color="#62dafa"/>
+      <stop offset="1" stop-color="#35c8f4"/>
+    </linearGradient>
+    <linearGradient id="diagonalBand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b2eaff"/>
+      <stop offset=".52" stop-color="#82e2fc"/>
+      <stop offset="1" stop-color="#39c9f5"/>
+    </linearGradient>
+    <linearGradient id="xGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#08aafc"/>
+      <stop offset=".48" stop-color="#35c9f5"/>
+      <stop offset="1" stop-color="#a5e9fc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Original ZeroNet geometry, recolored to match the supplied cyan reference. -->
+  <g transform="translate(50 40) scale(.5)">
+    <path d="m 299.13998,1210.9999 0,-787.5999 L 1024.64,0 1750.14,420 1660.6096,781.35872 1024.74,405 651.33998,626 l 0,381.1999 z" fill="url(#topFace)" fill-rule="evenodd"/>
+    <path d="m 1749.44,842.6 0,787.5999 -725.5,423.3 L 299.54,1634 409.59919,1285.1779 1023.94,1648.6 l 373.3,-221.2001 0,-381 z" fill="url(#lowerFace)" fill-rule="evenodd"/>
+    <path d="m 299.54,1634 1450.6,-847.6 0,-366.4 -1451.00002,847.3999 z" fill="url(#diagonalBand)" fill-rule="evenodd"/>
+  </g>
+
+  <!-- The former plus is now an X, retaining its rounded, gradient treatment. -->
+  <g fill="none" stroke="url(#xGradient)" stroke-width="70" stroke-linecap="round">
+    <path d="M 1055 490 L 1265 710"/>
+    <path d="M 1265 490 L 1055 710"/>
+  </g>
+</svg>
